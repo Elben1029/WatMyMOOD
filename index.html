@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WatMyMOOD | AI Emotion Detector</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗿</text></svg>">
+</head>
+
+<body>
+    <div id="app-container">
+        <header>
+            <h1>WatMyMOOD 🧐?</h1>
+            <p id="status-text">Initializing AI Models...</p>
+        </header>
+
+        <main class="dashboard-layout">
+
+            <div class="left-col">
+                <div class="video-wrapper">
+                    <video id="video" width="720" height="560" autoplay muted playsinline></video>
+                    <canvas id="overlay" width="720" height="560"></canvas>
+                </div>
+
+                <div class="main-controls">
+                    <button id="btn-camera">Start Live Camera</button>
+                    <button id="btn-stop" class="stop-btn" style="display: none;">Stop Camera</button>
+                </div>
+            </div>
+
+            <div class="right-col">
+
+                <div class="info-card">
+                    <h3>Analysis Results</h3>
+                    <div id="monitor-timer" style="display:none;">
+                        Timer: <span id="timer-seconds">0</span>s
+                    </div>
+                    <div id="analysis-status">Ready to scan...</div>
+
+                    <div id="mood-chart-container" style="display:none;">
+                        <div id="mood-bars"></div>
+                    </div>
+                </div>
+
+                <div class="action-card">
+                    <h3>Mood Monitoring</h3>
+                    <select id="monitor-duration">
+                        <option value="30">30 Seconds</option>
+                        <option value="60">60 Seconds</option>
+                    </select>
+                    <button id="btn-monitor">Start Monitor</button>
+                </div>
+
+                <div class="action-card">
+                    <h3>Media Analysis</h3>
+                    <input type="file" id="upload-media" accept="image/*,video/*" multiple>
+                    <button id="btn-analyze">Scan & Analyze</button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/face-api.min.js"></script>
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+
+</html>

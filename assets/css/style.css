@@ -1,0 +1,266 @@
+/* Custom properties for consistency */
+:root {
+    --bg-dark: #1a1a2e;
+    --card-bg: rgba(22, 22, 59, 0.7);
+    --neon-pink: #e94560;
+    --neon-blue: #0f3460;
+    --text-light: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#app-container {
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: var(--neon-pink);
+    text-shadow: 0 0 15px rgba(233, 69, 96, 0.5);
+    letter-spacing: 2px;
+}
+
+#status-text {
+    font-size: 1.1rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* Glassmorphism Wrapper for Video */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 720 / 560;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #000;
+}
+
+video,
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Section Cards */
+.upload-section,
+.main-controls {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Modern Button Styling */
+button {
+    background: var(--neon-blue);
+    color: white;
+    border: 2px solid var(--neon-pink);
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: var(--neon-pink);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(233, 69, 96, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+
+/* Styling the File Input to look better */
+input[type="file"] {
+    color: #888;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px dashed var(--neon-pink);
+}
+
+#analysis-status {
+    font-weight: bold;
+    color: var(--neon-pink);
+}
+
+#mood-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.mood-bar-row {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.mood-bar-fill {
+    height: 25px;
+    background: var(--neon-pink);
+    transition: width 1s ease-out;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    color: white;
+}
+
+.mood-label {
+    width: 100px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+#monitor-timer {
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 2px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+select {
+    background: var(--neon-blue);
+    color: white;
+    border: 1px solid var(--neon-pink);
+    padding: 10px;
+    border-radius: 5px;
+    outline: none;
+}
+
+.dashboard-layout {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* Allows stacking on mobile */
+}
+
+.left-col {
+    flex: 2;
+    max-width: 720px;
+}
+
+.right-col {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-card,
+.action-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+}
+
+.camera-toggle-group{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px; /* ensure layout doesn't shift when button swap*/
+}
+
+.stop-btn {
+    border-color: #ff4b2b !important;
+    background: rgba(255, 75, 43, 0.1) !important;
+}
+
+.stop-btn:hover {
+    background: #ff4b2b !important;
+    color: white !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 1000px) {
+    .dashboard-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .left-col,
+    .right-col {
+        width: 100%;
+    }
+}
+
+/*friendly messages */
+.comfort-msg {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--neon-pink);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: #ddd;
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
